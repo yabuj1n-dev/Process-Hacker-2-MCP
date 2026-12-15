@@ -79,6 +79,34 @@ Verify with `opencode mcp list` or `/mcps` in the TUI.
 </details>
 
 <details>
+<summary><b>OpenClaw</b></summary>
+
+**Option A — CLI:**
+```powershell
+openclaw mcp add process-hacker --command python --arg server.py --cwd "path/to/ph2-mcp"
+```
+
+**Option B — Config file** (`~/.openclaw/openclaw.json`):
+```json5
+{
+  mcp: {
+    servers: {
+      "process-hacker": {
+        command: "python",
+        args: ["path/to/server.py"]
+      }
+    }
+  }
+}
+```
+
+Verify with `openclaw mcp doctor process-hacker --probe` or `openclaw mcp status`.
+
+If the agent is already running, reload with `openclaw mcp reload`.
+
+</details>
+
+<details>
 <summary><b>Any MCP-compatible client</b></summary>
 
 The server uses **stdio transport** (JSON-RPC over stdin/stdout). Point your client at:

@@ -1,5 +1,5 @@
 # Process-Hacker-2-MCP
-A MCP connection for your LLM through Process Hacker 2 / System Informer — game-hacking edition.
+A MCP connection for your AI Agent Harness through Process Hacker 2 / System Informer — game-hacking edition.
 
 ## Setup
 

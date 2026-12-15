@@ -3,10 +3,104 @@ A MCP connection for your LLM through Process Hacker 2 / System Informer — gam
 
 ## Setup
 
+### 1. Install Dependencies
+
 ```powershell
 pip install -r requirements.txt
+```
+
+> **Note:** Most tools require running as **Administrator** for debug privileges.
+
+### 2. Connect to Your Agent Harness
+
+<details>
+<summary><b>Claude Code</b></summary>
+
+```powershell
 claude mcp add process-hacker -- python server.py
 ```
+
+</details>
+
+<details>
+<summary><b>Pi (pi.dev)</b></summary>
+
+**Option A — CLI:**
+```powershell
+pi mcp add process-hacker -- python server.py
+```
+
+**Option B — Config file** (`~/.pi/agent/mcp.json` for global, or `.pi/mcp.json` in a project):
+```json
+{
+  "mcpServers": {
+    "process-hacker": {
+      "command": "python",
+      "args": ["path/to/server.py"],
+      "exposure": "direct"
+    }
+  }
+}
+```
+
+Set `"exposure": "direct"` to make all tools visible to the model. Without it, tools are hidden behind codemode.
+
+Verify with `/mcp` inside a Pi session. Logs: `~/.pi/agent/mcp.log`.
+
+</details>
+
+<details>
+<summary><b>OpenCode</b></summary>
+
+**Option A — CLI:**
+```powershell
+opencode mcp add process-hacker -- python server.py
+```
+
+Add `--global` to make it available in every project.
+
+**Option B — Config file** (`opencode.jsonc`):
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "process-hacker": {
+        "type": "local",
+        "command": ["python", "path/to/server.py"]
+      }
+    }
+  }
+}
+```
+
+Verify with `opencode mcp list` or `/mcps` in the TUI.
+
+</details>
+
+<details>
+<summary><b>Any MCP-compatible client</b></summary>
+
+The server uses **stdio transport** (JSON-RPC over stdin/stdout). Point your client at:
+
+```
+python server.py
+```
+
+Standard MCP config entry:
+```json
+{
+  "mcpServers": {
+    "process-hacker": {
+      "command": "python",
+      "args": ["path/to/server.py"],
+      "transport": "stdio"
+    }
+  }
+}
+```
+
+</details>
 
 ## Tools (82 total)
 

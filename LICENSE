@@ -1,0 +1,37 @@
+Ethical Research License v1.0
+
+Copyright (c) 2024-2026 yabuj1n-dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, merge, and distribute the Software, subject to the following
+conditions:
+
+1. PURPOSE RESTRICTION — The Software may only be used for ethical purposes
+   including, but not limited to: security research, education, authorized
+   penetration testing, CTF competitions, reverse engineering research, and
+   personal learning. The Software shall NOT be used for any malicious,
+   illegal, or unauthorized activity.
+
+2. NON-COMMERCIAL — The Software, or any derivative work based on it, may
+   NOT be sold, sublicensed, or otherwise commercialized for profit. This
+   includes selling access, bundling with paid products, or offering it as
+   a paid service. Free distribution is permitted.
+
+3. MODIFICATION — You are free to modify the Software for your own use and
+   to distribute modified versions, provided that:
+   (a) Modified versions carry a prominent notice stating they were changed;
+   (b) Modified versions remain under this same license;
+   (c) You do not misrepresent the origin of the Software.
+
+4. NO WARRANTY — THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+   NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+5. RESPONSIBILITY — The user assumes all responsibility for the use of this
+   Software. The authors are not responsible for any damage or legal issues
+   arising from misuse.

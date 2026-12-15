@@ -1,5 +1,5 @@
 # Process-Hacker-2-MCP
-A MCP connection for your LLM through Process Hacker 2 / System Informer
+A MCP connection for your LLM through Process Hacker 2 / System Informer — game-hacking edition.
 
 ## Setup
 
@@ -8,9 +8,9 @@ pip install -r requirements.txt
 claude mcp add process-hacker -- python server.py
 ```
 
-## Tools (51 total)
+## Tools (82 total)
 
-### Process Management
+### Process Management (8)
 | Tool | Description |
 |------|-------------|
 | `list_processes` | List processes sorted by memory/cpu/name/pid |
@@ -22,7 +22,7 @@ claude mcp add process-hacker -- python server.py
 | `resume_process` | Resume a paused process |
 | `set_priority` | Change priority (idle to realtime) |
 
-### Kernel / Drivers
+### Kernel / Drivers (5)
 | Tool | Description |
 |------|-------------|
 | `list_kernel_modules` | List loaded kernel drivers |
@@ -31,7 +31,7 @@ claude mcp add process-hacker -- python server.py
 | `list_handles` | Enumerate process handles via NtQuerySystemInformation |
 | `object_manager_browse` | Browse Object Manager namespace via NT APIs |
 
-### Threads
+### Threads (6)
 | Tool | Description |
 |------|-------------|
 | `list_threads` | List threads with CPU times |
@@ -41,27 +41,90 @@ claude mcp add process-hacker -- python server.py
 | `thread_stack_trace` | Capture registers + walk stack frames |
 | `thread_cpu_usage` | Per-thread CPU measurement |
 
-### Memory
+### Memory (11)
 | Tool | Description |
 |------|-------------|
 | `memory_map` | Virtual memory regions |
-| `read_process_memory` | Read memory (hex dump + ASCII) |
+| `read_process_memory` | Read memory with module expressions (hex dump + ASCII) |
 | `write_process_memory` | Write bytes to process memory |
 | `memory_protection` | Query protection flags |
 | `memory_protect` | Change protection flags (VirtualProtectEx) |
 | `heap_info` | Enumerate heaps via Toolhelp32 |
 | `memory_allocate` | Allocate memory in a remote process |
 | `memory_free` | Free allocated memory |
+| `read_memory_many` | Batch read at multiple addresses |
+| `write_memory_many` | Batch write at multiple addresses |
+| `patch_bytes` | Write bytes with auto VirtualProtectEx + rollback data |
 
-### Memory Scanner
+### Memory Scanner (4)
 | Tool | Description |
 |------|-------------|
-| `memory_scan_value` | Scan for byte/int16/int32/int64/float/double/string/bytes |
-| `memory_scan_pattern` | Signature scan with wildcards (e.g. `E8 ?? ?? ?? ??`) |
+| `memory_scan_value` | Scan for typed values with module/region/protection filters |
+| `memory_scan_pattern` | Fast regex signature scan with wildcards (`E8 ?? 4? FF`) |
 | `memory_strings` | Extract ASCII and Unicode strings |
 | `memory_scan_changed` | Rescan addresses to find changed values |
 
-### Services
+### Scan Sessions — Cheat Engine Loop (4)
+| Tool | Description |
+|------|-------------|
+| `scan_begin` | Start a new scan (first scan) — returns scan_id |
+| `scan_filter` | Filter results: exact/changed/unchanged/increased/decreased/between/unknown |
+| `scan_results` | Paginated current results with values |
+| `scan_end` | End session and free resources |
+
+### Address Resolution & Pointer Chains (3)
+| Tool | Description |
+|------|-------------|
+| `resolve_address` | Resolve hex, decimal, or `module+0xOFFSET` expressions |
+| `resolve_pointer` | Walk a CE-style pointer chain with offset list |
+| `module_base` | Get base address of a loaded module |
+
+### Typed Values & Freeze (7)
+| Tool | Description |
+|------|-------------|
+| `read_value` | Read typed value (byte/int32/float/double/ptr/string/bool) |
+| `write_value` | Write typed value |
+| `freeze_value` | Freeze address to constant value at configurable Hz |
+| `unfreeze_value` | Stop freezing an address |
+| `list_frozen` | List all frozen addresses |
+| `enable_privilege` | Enable a Windows privilege (SeDebugPrivilege, etc.) |
+| `list_privileges` | List current process privileges |
+
+### PE Parser (3)
+| Tool | Description |
+|------|-------------|
+| `pe_info` | Parse PE header: machine, entry point, sections, image base |
+| `pe_exports` | List PE exports with addresses and ordinals |
+| `pe_imports` | List PE import DLLs |
+
+### Disassembly & Code Patching (4)
+| Tool | Description |
+|------|-------------|
+| `disasm` | Disassemble instructions (capstone, x86/x64) |
+| `jmp_patch` | Write a JMP (E9 rel32 or FF25 abs64) |
+| `alloc_near` | Allocate within ±2GB of an address |
+| `inject_shellcode` | Inject + execute shellcode via CreateRemoteThread |
+
+### Breakpoints (3)
+| Tool | Description |
+|------|-------------|
+| `set_hw_breakpoint` | Set hardware breakpoint (Dr0-Dr3) |
+| `clear_hw_breakpoint` | Clear hardware breakpoint |
+| `set_sw_breakpoint` | Set INT3 software breakpoint |
+
+### Cross-References & Pointer Scan (3)
+| Tool | Description |
+|------|-------------|
+| `find_xrefs` | Find code references (CALL/JMP/LEA) to an address |
+| `pointer_scan` | Scan for pointer chains leading to target (CE-style) |
+| `pointer_scan_query` | Re-verify a pointer chain |
+
+### Remote Execution (1)
+| Tool | Description |
+|------|-------------|
+| `call_function` | Call a function via CreateRemoteThread |
+
+### Services (8)
 | Tool | Description |
 |------|-------------|
 | `list_services` | List services (all/running/stopped) |
@@ -73,25 +136,42 @@ claude mcp add process-hacker -- python server.py
 | `delete_service` | Delete a service |
 | `service_dependency_tree` | Dependency graph |
 
-### Other
+### Modules (1)
 | Tool | Description |
 |------|-------------|
-| `list_modules` | DLLs/modules loaded by a process |
+| `list_modules` | DLLs/modules loaded by a process with base addresses |
+
+### System & Environment (10)
+| Tool | Description |
+|------|-------------|
+| `system_info` | CPU, RAM, disk, network overview |
+| `network_connections` | TCP/UDP connections |
 | `process_environment` | Environment variables of a process |
 | `process_token_info` | Security tokens, privileges, integrity level |
 | `gpu_usage` | GPU utilization (system or per-process) |
 | `disk_io` | Disk I/O counters (system or per-process) |
 | `list_windows` | Window enumeration (HWNDs) |
-| `system_info` | CPU, RAM, disk, network overview |
-| `network_connections` | TCP/UDP connections |
 | `etw_sessions` | List active ETW trace sessions |
 | `etw_providers` | List/search ETW providers |
 | `etw_start_trace` | Start an ETW trace |
 | `etw_stop_trace` | Stop an ETW trace |
+
+## Key Features
+
+- **Address expressions** everywhere: `0x7FF612340000`, `game.exe+0x1A2B30`, `base+0x120`, decimal
+- **Pointer chain resolver**: CE-style `[[[base+0x10]+0x8]+0x40]` with chain trace
+- **Stateful scan sessions**: First scan → filter loop (exact/changed/increased/decreased/between)
+- **Fast regex scanner**: Byte patterns with wildcards (`E8 ?? 4? FF`) compiled to Python regex
+- **PE parser**: Sections, exports, imports from live process memory
+- **Disassembly**: x86/x64 via capstone with module-relative addresses
+- **Hardware breakpoints**: Dr0-Dr3 on any thread
+- **Value freezing**: Write values at configurable Hz in background threads
+- **Shellcode injection**: Allocate + write + CreateRemoteThread
 
 ## Notes
 
 - Many tools require **Administrator** privileges (kill, services, memory, threads, drivers)
 - Kernel memory reading requires a kernel driver (PH2's KProcessHacker.sys or WinDbg)
 - GPU per-process usage requires Windows 10+ with WDDM 2.0+
-- Uses `psutil` + `pywin32` + Windows NT APIs — no Process Hacker installation needed
+- All ctypes calls have proper `argtypes`/`restype` declarations for x64 pointer safety
+- Uses `psutil` + `pywin32` + `capstone` + Windows NT APIs — no Process Hacker installation needed
